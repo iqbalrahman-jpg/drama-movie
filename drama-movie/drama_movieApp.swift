@@ -1,0 +1,35 @@
+//
+//  drama_movieApp.swift
+//  drama-movie
+//
+//  Created by Iqbal Rahman on 2026-01-03.
+//
+
+import SwiftUI
+import CoreData
+
+@main
+struct drama_movieApp: App {
+    @StateObject private var navigator = Navigator()
+    let persistenceController = PersistenceController.shared
+
+    var body: some Scene {
+        WindowGroup {
+            NavigationStack(path: $navigator.path) {
+                TabMenuView()
+                    .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                    .navigationDestination(for: Route.self) { route in
+                        switch route {
+                        case let .movie(screen):
+                            switch screen {
+                            case .dramaBox:
+                                DramaBoxView()
+                                    .navigationBarBackButtonHidden()
+                            }
+                        }
+                    }
+            }
+            .environmentObject(navigator)
+        }
+    }
+}

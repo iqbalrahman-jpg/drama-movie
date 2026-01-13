@@ -1,0 +1,16 @@
+//
+//  DashboardView.swift
+//  drama-movie
+//
+//  Created by Iqbal Rahman on 2026-01-03.
+//
+
+import SwiftUI
+
+struct DashboardView: View {
+    var body: some View {
+        VStack(spacing: 0) {
+            Spacer()
+        }
+    }
+}
