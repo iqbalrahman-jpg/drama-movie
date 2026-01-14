@@ -81,33 +81,21 @@ private extension DramaBoxView {
         Button {
             navigator.push(.movie(.dramaBoxSearch))
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass")
-                    .foregroundStyle(Color.white)
-                    .padding(10)
-                    .background(
-                        Circle().fill(Color.blue.opacity(0.9))
-                    )
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Search stories")
-                        .font(.headline)
-                        .foregroundStyle(Color.black.opacity(0.9))
-                    Text("Find titles, tags, or keywords across Dramabox")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.black.opacity(0.65))
-                }
-                .multilineTextAlignment(.leading)
-                Spacer()
+                    .foregroundStyle(Color.black.opacity(0.5))
+                Text("Search movie")
+                    .foregroundStyle(Color.black.opacity(0.6))
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "chevron.right")
-                    .foregroundStyle(Color.black.opacity(0.4))
+                    .foregroundStyle(Color.black.opacity(0.35))
             }
             .padding()
             .background(
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(Color.white.opacity(0.94))
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(Color.white.opacity(0.95))
             )
-            .shadow(color: Color.black.opacity(0.08), radius: 14, x: 0, y: 10)
+            .shadow(color: Color.black.opacity(0.08), radius: 12, x: 0, y: 8)
         }
     }
 
