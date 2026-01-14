@@ -5,6 +5,8 @@ enum DramaBoxAPICall: APICall {
     case recommended(page: Int, lang: String)
     case newRelease(page: Int, lang: String, pageSize: Int)
     case search(query: String, page: Int, lang: String)
+    case chapters(bookId: String, lang: String)
+    case player(bookId: String, chapterIndex: Int, lang: String)
 
     var baseURL: URL { APIConfig.dramaBoxBaseURL }
 
@@ -17,6 +19,10 @@ enum DramaBoxAPICall: APICall {
         case let .search(query, page, _):
             let encodedQuery = query.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? query
             return "dramabox/api/search/\(encodedQuery)/\(page)"
+        case let .chapters(bookId, _):
+            return "dramabox/api/chapters/\(bookId)"
+        case .player:
+            return "dramabox/api/watch/player"
         }
     }
 
@@ -28,6 +34,10 @@ enum DramaBoxAPICall: APICall {
             return .get
         case .search:
             return .get
+        case .chapters:
+            return .get
+        case .player:
+            return .post
         }
     }
 
@@ -48,6 +58,14 @@ enum DramaBoxAPICall: APICall {
             ]
         case let .search(_, _, lang):
             return ["lang": lang]
+        case let .chapters(_, lang):
+            return ["lang": lang]
+        case let .player(bookId, chapterIndex, lang):
+            return [
+                "bookId": bookId,
+                "chapterIndex": chapterIndex,
+                "lang": lang
+            ]
         }
     }
 
@@ -59,6 +77,10 @@ enum DramaBoxAPICall: APICall {
             return URLEncoding.default
         case .search:
             return URLEncoding.default
+        case .chapters:
+            return URLEncoding.default
+        case .player:
+            return JSONEncoding.default
         }
     }
 }

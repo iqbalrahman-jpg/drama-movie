@@ -29,6 +29,17 @@ struct drama_movieApp: App {
                             case .dramaBoxSearch:
                                 DramaBoxSearchView()
                                     .navigationBarBackButtonHidden()
+                            case let .dramaBoxDetail(bookId, title):
+                                DramaBoxDetailView(bookId: bookId, title: title)
+                                    .navigationBarBackButtonHidden()
+                            case let .dramaBoxPlayer(bookId, chapterIndex, title, totalChapters):
+                                EpisodePlayerView(
+                                    bookId: bookId,
+                                    chapterIndex: chapterIndex,
+                                    title: title,
+                                    totalChapters: totalChapters
+                                )
+                                .navigationBarBackButtonHidden()
                             }
                         }
                     }

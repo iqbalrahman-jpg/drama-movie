@@ -129,7 +129,12 @@ private extension DramaBoxView {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 12) {
                         ForEach(viewModel.recommended) { item in
-                            recommendedCard(item: item)
+                            Button {
+                                navigator.push(.movie(.dramaBoxDetail(bookId: item.id, title: item.title)))
+                            } label: {
+                                recommendedCard(item: item)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -179,6 +184,7 @@ private extension DramaBoxView {
             }
         }
         .frame(width: 160)
+        .frame(minHeight: 250)
         .padding(10)
         .background(
             RoundedRectangle(cornerRadius: 16)
@@ -219,7 +225,12 @@ private extension DramaBoxView {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 12) {
                         ForEach(viewModel.newReleases) { item in
-                            newReleaseCard(item: item)
+                            Button {
+                                navigator.push(.movie(.dramaBoxDetail(bookId: item.id, title: item.title)))
+                            } label: {
+                                newReleaseCard(item: item)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -303,6 +314,7 @@ private extension DramaBoxView {
             }
         }
         .frame(width: 260)
+        .frame(minHeight: 170)
         .padding()
         .background(
             RoundedRectangle(cornerRadius: 18)

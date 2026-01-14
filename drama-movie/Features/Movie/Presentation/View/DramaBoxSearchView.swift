@@ -31,10 +31,15 @@ struct DramaBoxSearchView: View {
                 ScrollView(showsIndicators: false) {
                     LazyVStack(spacing: 12) {
                         ForEach(viewModel.results) { item in
-                            resultRow(item: item)
-                                .onAppear {
-                                    viewModel.loadNextPageIfNeeded(currentItem: item)
-                                }
+                            Button {
+                                navigator.push(.movie(.dramaBoxDetail(bookId: item.id, title: item.title)))
+                            } label: {
+                                resultRow(item: item)
+                            }
+                            .buttonStyle(.plain)
+                            .onAppear {
+                                viewModel.loadNextPageIfNeeded(currentItem: item)
+                            }
                         }
 
                         if viewModel.isLoadingPage && viewModel.results.count >= 1 {
