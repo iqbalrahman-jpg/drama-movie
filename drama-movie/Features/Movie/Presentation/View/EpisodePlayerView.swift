@@ -11,6 +11,7 @@ struct EpisodePlayerView: View {
     @EnvironmentObject private var navigator: Navigator
     
     @State private var rowMaxWidth: CGFloat = 0
+    @State private var showFullscreen = false
 
     init(bookId: String, chapterIndex: Int, title: String?, totalChapters: Int?) {
         self.bookId = bookId
@@ -47,7 +48,6 @@ struct EpisodePlayerView: View {
                     VStack {
                         if let player = viewModel.player {
                             VideoPlayer(player: player)
-//                                .frame(height: geometry.size.height * 0.55)
                                 .frame(maxHeight: .infinity)
                                 .background(Color.black.opacity(0.8))
                                 .cornerRadius(14)
@@ -58,7 +58,6 @@ struct EpisodePlayerView: View {
                         } else {
                             RoundedRectangle(cornerRadius: 14)
                                 .fill(Color.black.opacity(0.1))
-//                                .frame(height: geometry.size.height * 0.55)
                                 .frame(maxHeight: .infinity)
                                 .overlay(
                                     Text("Select quality to start playback")
@@ -67,12 +66,23 @@ struct EpisodePlayerView: View {
                                 .padding(.vertical, 4)
                         }
                         qualitySelector
+                        fullscreenButton
                         controls
                     }
                 }
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 16)
+        }
+        .fullScreenCover(isPresented: $showFullscreen) {
+            if let player = viewModel.player {
+                ZStack(alignment: .topTrailing) {
+                    FullscreenPlayerView(player: player)
+                        .ignoresSafeArea()
+                }
+            } else {
+                Text("No video available")
+            }
         }
     }
 }
@@ -123,6 +133,7 @@ private extension EpisodePlayerView {
                         } label: {
                             HStack(spacing: 6) {
                                 Text("\(quality.quality)p")
+                                    .foregroundStyle(Color.black)
                                     .font(.subheadline.weight(.semibold))
                                 if quality.isVip {
                                     Text("VIP")
@@ -161,11 +172,11 @@ private extension EpisodePlayerView {
                 HStack {
                     Image(systemName: "chevron.left")
                     Text("Previous")
+                        .foregroundStyle(Color.black)
                 }
             }
             .disabled(!viewModel.canGoPrevious)
             .buttonStyle(.bordered)
-            .modifier(HeightModifier(maxHeight: $rowMaxWidth))
             
             Spacer()
 
@@ -174,12 +185,12 @@ private extension EpisodePlayerView {
             } label: {
                 HStack {
                     Text("Next")
+                        .foregroundStyle(Color.black)
                     Image(systemName: "chevron.right")
                 }
             }
             .disabled(!viewModel.canGoNext)
             .buttonStyle(.bordered)
-            .modifier(HeightModifier(maxHeight: $rowMaxWidth))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -203,5 +214,37 @@ private extension EpisodePlayerView {
                 .fill(Color.white.opacity(0.95))
         )
         .shadow(color: Color.black.opacity(0.06), radius: 12, x: 0, y: 8)
+    }
+
+    var fullscreenButton: some View {
+        HStack {
+            Button {
+                showFullscreen = true
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "arrow.up.left.and.arrow.down.right")
+                    Text("Fullscreen")
+                }
+            }
+            .buttonStyle(.bordered)
+            Spacer()
+        }
+    }
+}
+
+struct FullscreenPlayerView: UIViewControllerRepresentable {
+    let player: AVPlayer
+
+    func makeUIViewController(context: Context) -> AVPlayerViewController {
+        let controller = AVPlayerViewController()
+        controller.player = player
+        controller.entersFullScreenWhenPlaybackBegins = true
+        controller.exitsFullScreenWhenPlaybackEnds = true
+        controller.modalPresentationStyle = .fullScreen
+        return controller
+    }
+
+    func updateUIViewController(_ uiViewController: AVPlayerViewController, context: Context) {
+        uiViewController.player = player
     }
 }

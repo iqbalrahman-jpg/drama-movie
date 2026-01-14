@@ -63,10 +63,10 @@ struct WidthModifier: ViewModifier {
             .background(
                 GeometryReader { proxy in
                     Color.clear
-                        .preference(key: HeightPreferenceKey.self, value: proxy.size.width)
+                        .preference(key: WidthPreferenceKey.self, value: proxy.size.width)
                 }
             )
-            .onPreferenceChange(HeightPreferenceKey.self) { width in
+            .onPreferenceChange(WidthPreferenceKey.self) { width in
                 if width > maxWidth {
                     maxWidth = width
                 }
@@ -76,6 +76,13 @@ struct WidthModifier: ViewModifier {
 }
 
 private struct HeightPreferenceKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
+    }
+}
+
+private struct WidthPreferenceKey: PreferenceKey {
     static var defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
         value = max(value, nextValue())

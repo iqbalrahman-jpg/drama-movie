@@ -299,6 +299,7 @@ private extension DramaBoxView {
                     HStack(spacing: 6) {
                         ForEach(item.tags.prefix(4), id: \.self) { tag in
                             Text(tag)
+                                .foregroundStyle(Color.black.opacity(0.7))
                                 .font(.caption2.weight(.semibold))
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 4)

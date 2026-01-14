@@ -99,6 +99,7 @@ private extension DramaBoxSearchView {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(Color.black.opacity(0.5))
             TextField("Search Dramabox (min 3 letters)", text: $viewModel.query)
+                .foregroundStyle(Color.black.opacity(0.6))
                 .textInputAutocapitalization(.none)
                 .disableAutocorrection(true)
 
@@ -152,6 +153,7 @@ private extension DramaBoxSearchView {
                         HStack(spacing: 6) {
                             ForEach(item.tags.prefix(4), id: \.self) { tag in
                                 Text(tag)
+                                    .foregroundStyle(Color.black.opacity(0.6))
                                     .font(.caption2.weight(.semibold))
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 4)
