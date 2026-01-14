@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		9CA3AF2E2F17439C00ACB82C /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 9CA3AF2D2F17439C00ACB82C /* Alamofire */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		9CA3AEA62F0937E300ACB82C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -65,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9CA3AF2E2F17439C00ACB82C /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -125,6 +130,7 @@
 			);
 			name = "drama-movie";
 			packageProductDependencies = (
+				9CA3AF2D2F17439C00ACB82C /* Alamofire */,
 			);
 			productName = "drama-movie";
 			productReference = 9CA3AE932F0937E100ACB82C /* drama-movie.app */;
@@ -209,6 +215,7 @@
 			mainGroup = 9CA3AE8A2F0937E100ACB82C;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				9CA3AF2C2F17439C00ACB82C /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 9CA3AE942F0937E100ACB82C /* Products */;
@@ -638,6 +645,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		9CA3AF2C2F17439C00ACB82C /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9CA3AF2D2F17439C00ACB82C /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9CA3AF2C2F17439C00ACB82C /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 9CA3AE8B2F0937E100ACB82C /* Project object */;
 }

@@ -96,6 +96,7 @@ extension MovieView {
                             .font(.subheadline)
                             .foregroundStyle(Color.black.opacity(0.65))
                     }
+                    .multilineTextAlignment(.leading)
                     Spacer()
                     Image(systemName: "chevron.right")
                         .font(.subheadline.weight(.semibold))
