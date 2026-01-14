@@ -4,6 +4,7 @@ import Combine
 protocol DramaBoxRemoteDataSourceProtocol {
     func fetchRecommended(page: Int, lang: String) -> AnyPublisher<DramaBoxListResponseDTO, APIError>
     func fetchNewRelease(page: Int, lang: String, pageSize: Int) -> AnyPublisher<DramaBoxListResponseDTO, APIError>
+    func search(query: String, page: Int, lang: String) -> AnyPublisher<DramaBoxListResponseDTO, APIError>
 }
 
 final class DramaBoxRemoteDataSource: DramaBoxRemoteDataSourceProtocol {
@@ -19,5 +20,9 @@ final class DramaBoxRemoteDataSource: DramaBoxRemoteDataSourceProtocol {
 
     func fetchNewRelease(page: Int, lang: String, pageSize: Int) -> AnyPublisher<DramaBoxListResponseDTO, APIError> {
         client.request(DramaBoxAPICall.newRelease(page: page, lang: lang, pageSize: pageSize))
+    }
+
+    func search(query: String, page: Int, lang: String) -> AnyPublisher<DramaBoxListResponseDTO, APIError> {
+        client.request(DramaBoxAPICall.search(query: query, page: page, lang: lang))
     }
 }

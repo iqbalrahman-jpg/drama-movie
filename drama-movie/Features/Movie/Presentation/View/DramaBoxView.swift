@@ -26,6 +26,7 @@ struct DramaBoxView: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 20) {
                     header
+                    searchSection
                     recommendedSection
                     newReleaseSection
                 }
@@ -74,6 +75,40 @@ private extension DramaBoxView {
                 .foregroundStyle(Color.black.opacity(0.65))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    var searchSection: some View {
+        Button {
+            navigator.push(.movie(.dramaBoxSearch))
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(Color.white)
+                    .padding(10)
+                    .background(
+                        Circle().fill(Color.blue.opacity(0.9))
+                    )
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Search stories")
+                        .font(.headline)
+                        .foregroundStyle(Color.black.opacity(0.9))
+                    Text("Find titles, tags, or keywords across Dramabox")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.black.opacity(0.65))
+                }
+                .multilineTextAlignment(.leading)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .foregroundStyle(Color.black.opacity(0.4))
+            }
+            .padding()
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(Color.white.opacity(0.94))
+            )
+            .shadow(color: Color.black.opacity(0.08), radius: 14, x: 0, y: 10)
+        }
     }
 
     var recommendedSection: some View {

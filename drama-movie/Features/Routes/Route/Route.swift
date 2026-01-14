@@ -11,6 +11,7 @@ enum Route: Hashable {
 
 enum MovieRoute: Hashable {
     case dramaBox
+    case dramaBoxSearch
 }
 
 //enum HomeRoute: Hashable {

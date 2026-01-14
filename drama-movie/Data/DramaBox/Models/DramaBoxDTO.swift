@@ -14,12 +14,13 @@ struct DramaBoxListDataDTO: Decodable {
 struct DramaBoxItemDTO: Decodable {
     let bookId: String
     let bookName: String
-    let introduction: String
+    let introduction: String?
     let cover: String
-    let chapterCount: Int
-    let playCount: String
+    let chapterCount: Int?
+    let playCount: String?
     let corner: CornerDTO?
     let tags: [String]?
+    let tagNames: [String]?
     let tagV3s: [TagDTO]?
     let rank: RankDTO?
 }

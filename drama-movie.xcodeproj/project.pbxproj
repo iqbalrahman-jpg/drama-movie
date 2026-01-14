@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		9CA3AF2E2F17439C00ACB82C /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 9CA3AF2D2F17439C00ACB82C /* Alamofire */; };
+		9CA3AF422F17532200ACB82C /* netfox in Frameworks */ = {isa = PBXBuildFile; productRef = 9CA3AF412F17532200ACB82C /* netfox */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,6 +70,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9CA3AF422F17532200ACB82C /* netfox in Frameworks */,
 				9CA3AF2E2F17439C00ACB82C /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -131,6 +133,7 @@
 			name = "drama-movie";
 			packageProductDependencies = (
 				9CA3AF2D2F17439C00ACB82C /* Alamofire */,
+				9CA3AF412F17532200ACB82C /* netfox */,
 			);
 			productName = "drama-movie";
 			productReference = 9CA3AE932F0937E100ACB82C /* drama-movie.app */;
@@ -216,6 +219,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				9CA3AF2C2F17439C00ACB82C /* XCRemoteSwiftPackageReference "Alamofire" */,
+				9CA3AF402F17532200ACB82C /* XCRemoteSwiftPackageReference "netfox" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 9CA3AE942F0937E100ACB82C /* Products */;
@@ -655,6 +659,14 @@
 				minimumVersion = 5.11.0;
 			};
 		};
+		9CA3AF402F17532200ACB82C /* XCRemoteSwiftPackageReference "netfox" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kasketis/netfox.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.21.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -662,6 +674,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 9CA3AF2C2F17439C00ACB82C /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		9CA3AF412F17532200ACB82C /* netfox */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9CA3AF402F17532200ACB82C /* XCRemoteSwiftPackageReference "netfox" */;
+			productName = netfox;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

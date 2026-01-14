@@ -4,6 +4,7 @@ import Alamofire
 enum DramaBoxAPICall: APICall {
     case recommended(page: Int, lang: String)
     case newRelease(page: Int, lang: String, pageSize: Int)
+    case search(query: String, page: Int, lang: String)
 
     var baseURL: URL { APIConfig.dramaBoxBaseURL }
 
@@ -13,6 +14,9 @@ enum DramaBoxAPICall: APICall {
             return "dramabox/api/foryou/\(page)"
         case let .newRelease(page, _, _):
             return "dramabox/api/new/\(page)"
+        case let .search(query, page, _):
+            let encodedQuery = query.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? query
+            return "dramabox/api/search/\(encodedQuery)/\(page)"
         }
     }
 
@@ -21,6 +25,8 @@ enum DramaBoxAPICall: APICall {
         case .recommended:
             return .get
         case .newRelease:
+            return .get
+        case .search:
             return .get
         }
     }
@@ -40,6 +46,8 @@ enum DramaBoxAPICall: APICall {
                 "lang": lang,
                 "pageSize": pageSize
             ]
+        case let .search(_, _, lang):
+            return ["lang": lang]
         }
     }
 
@@ -48,6 +56,8 @@ enum DramaBoxAPICall: APICall {
         case .recommended:
             return URLEncoding.default
         case .newRelease:
+            return URLEncoding.default
+        case .search:
             return URLEncoding.default
         }
     }

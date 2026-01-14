@@ -4,6 +4,7 @@ import Combine
 protocol DramaBoxUseCaseProtocol {
     func getRecommended(page: Int, lang: String) -> AnyPublisher<[DramaBoxItem], APIError>
     func getNewRelease(page: Int, lang: String, pageSize: Int) -> AnyPublisher<[DramaBoxItem], APIError>
+    func search(query: String, page: Int, lang: String) -> AnyPublisher<[DramaBoxItem], APIError>
 }
 
 final class DramaBoxUseCase: DramaBoxUseCaseProtocol {
@@ -19,5 +20,9 @@ final class DramaBoxUseCase: DramaBoxUseCaseProtocol {
 
     func getNewRelease(page: Int, lang: String, pageSize: Int) -> AnyPublisher<[DramaBoxItem], APIError> {
         repository.getNewRelease(page: page, lang: lang, pageSize: pageSize)
+    }
+
+    func search(query: String, page: Int, lang: String) -> AnyPublisher<[DramaBoxItem], APIError> {
+        repository.search(query: query, page: page, lang: lang)
     }
 }

@@ -10,6 +10,7 @@ import CoreData
 
 @main
 struct drama_movieApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject private var navigator = Navigator()
     let persistenceController = PersistenceController.shared
 
@@ -24,6 +25,9 @@ struct drama_movieApp: App {
                             switch screen {
                             case .dramaBox:
                                 DramaBoxView()
+                                    .navigationBarBackButtonHidden()
+                            case .dramaBoxSearch:
+                                DramaBoxSearchView()
                                     .navigationBarBackButtonHidden()
                             }
                         }
